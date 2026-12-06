@@ -229,11 +229,18 @@ jobs:
       # `wp-plugin/*` and `wp-theme/*`. requirements.json still said the old
       # name and could not resolve on any current skeleton — found by this job
       # on its first run, and fixed in the same commit.
+      # `--context=cli`: WP-CLI 3.0 (released 2026-12-01; DDEV's web image fetches the
+      # latest at build time) made the default context "auto", and `plugin activate`
+      # then runs as wp-admin, so is_admin() is true while the plugin file is loaded.
+      # WooCommerce 11.x registers VisualAttributeTermAdmin in its constructor when
+      # is_admin(), which reads pf_woocommerce_attribute_taxonomies before activation
+      # has created it: "The plugin generated unexpected output", no plugin activated.
+      # The old default is what a fresh install needs.
       - name: Install WooCommerce
         working-directory: site
         run: |
           ddev composer require wp-plugin/woocommerce --no-interaction --no-progress
-          ddev exec wp plugin activate woocommerce
+          ddev exec wp --context=cli plugin activate woocommerce
           ddev exec wp plugin get woocommerce --field=version
 
       # Framework 13.39 moved its WooCommerce integration to pollora/woocommerce, which
