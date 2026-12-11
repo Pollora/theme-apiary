@@ -91,10 +91,13 @@ add_filter('acf/location/rule_match/menu_level', function (bool $match, array $r
 }, 10, 3);
 
 /**
- * Output a `<link rel="pingback">` tag on singular pages with pings open.
+ * Output a `<link rel="pingback">` tag on singular pages with pings open, while XML-RPC still answers `pingback.ping`.
+ *
+ * WordPress 7.1 and later take that method out on a site that is not in production, and a security plugin may close
+ * XML-RPC: the link would then point to a method that does not answer.
  */
 Action::add('wp_head', function (): void {
-    if (is_singular() && pings_open()) {
+    if (is_singular() && pings_open() && array_key_exists('pingback.ping', (array) apply_filters('xmlrpc_methods', ['pingback.ping' => 'this:pingback_ping']))) {
         echo '<link rel="pingback" href="'.esc_url(get_bloginfo('pingback_url')).'">';
     }
 });
