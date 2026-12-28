@@ -124,7 +124,6 @@ All theme behavior is driven by config files in `config/`:
 | ------------------ | ----------------------------------------------- |
 | `admin.php`        | WordPress admin customization                   |
 | `config.php`       | Asset paths and build settings                  |
-| `disable.php`      | Disable unnecessary WP features                 |
 | `gutenberg.php`    | Block editor categories                         |
 | `images.php`       | Custom image sizes                              |
 | `login.php`        | Login screen logo and switches                  |
